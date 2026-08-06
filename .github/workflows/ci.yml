@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-train-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt flake8
+
+      - name: Lint
+        run: flake8 api analytics --max-line-length=120 --extend-ignore=E203,W503
+
+      - name: Compile check
+        run: python -m py_compile api/app.py analytics/generate_phygital_layer.py analytics/train_model.py analytics/explain.py
+
+      - name: Run pipeline end-to-end (regenerates watchlist from real + synthetic inputs)
+        working-directory: .
+        run: |
+          python analytics/generate_phygital_layer.py
+          python analytics/train_model.py
+          python analytics/explain.py

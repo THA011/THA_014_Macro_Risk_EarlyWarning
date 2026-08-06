@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUPSA Macro-Energy Risk Early-Warning</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root{
+  --green:#1F5C2E; --green-light:#2E7D42; --amber:#C97A1A; --amber-light:#E3A857;
+  --bg:#F6F4EE; --card:#FFFFFF; --ink:#1B241C; --muted:#6B7570; --border:#E3DFD3; --red:#B23A2E;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);}
+header{background:linear-gradient(135deg,var(--green) 0%,var(--green-light) 100%);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+header .brand{display:flex;align-items:center;gap:14px;}
+header .brand-icon{width:44px;height:44px;border-radius:10px;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+header h1{margin:0;font-size:19px;}
+header p{margin:2px 0 0;font-size:12.5px;opacity:.85;}
+header .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:20px;font-size:11.5px;}
+.convergence-strip{background:var(--ink);color:#EFE9D8;font-size:12px;padding:8px 28px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.convergence-strip a{color:var(--amber-light);text-decoration:none;font-weight:600;}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+h2{font-size:18px;margin:0 0 4px;color:var(--green);}
+.subtitle{color:var(--muted);font-size:13px;margin:0 0 18px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px;}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+.kpi .label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+.kpi .value{font-size:24px;font-weight:700;color:var(--green);margin-top:4px;}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px;}
+table{width:100%;border-collapse:collapse;}
+th,td{text-align:left;padding:9px 10px;font-size:12.5px;border-bottom:1px solid var(--border);}
+th{background:#F0EEE4;color:var(--green);font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;}
+.badge-risk{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700;color:#fff;}
+.badge-risk.Substandard{background:var(--amber);}
+.badge-risk.Watch{background:var(--green-light);}
+.drivers{font-size:11px;color:var(--muted);font-family:monospace;}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:760px){.charts-grid{grid-template-columns:1fr;}}
+canvas{max-height:260px;}
+.caveat{background:#FBF3E7;border:1px solid var(--amber);border-radius:10px;padding:16px 18px;margin-bottom:18px;font-size:13px;}
+.caveat h3{margin:0 0 8px;font-size:14px;color:var(--amber);}
+.caveat ul{margin:0;padding-left:20px;}
+.caveat li{margin-bottom:6px;}
+.source-note{font-size:11px;color:var(--muted);margin-top:8px;}
+footer{background:var(--ink);color:#EDEBE3;padding:22px 20px;font-size:12px;text-align:center;line-height:1.7;}
+footer strong{color:var(--amber-light);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 64 64" width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="#161200">
+        <circle cx="12" cy="32" r="10"/><rect x="26" y="16" width="12" height="32" rx="2"/><rect x="42" y="2" width="12" height="46" rx="2"/>
+      </svg>
+    </div>
+    <div>
+      <h1>RUPSA Macro-Energy Risk Early-Warning</h1>
+      <p>Repo 2 of 3 — elevated-risk watchlist, real portfolio + real macro data</p>
+    </div>
+  </div>
+  <div class="badge">Real data · synthetic phygital layer (labeled below)</div>
+</header>
+<div class="convergence-strip">
+  ↳ Converges with <strong>Repo 1 — Phygital SACCO Transformation Platform</strong> (shares member_id/loan_id, consumes branch_telemetry + digital_logs) · feeds <strong>Repo 3 — Credit Committee Decision Support</strong>
+</div>
+
+<main>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="label">Members on watchlist</div><div class="value">16 / 250</div></div>
+    <div class="kpi"><div class="label">Capital at risk</div><div class="value">KES 1.8M</div></div>
+    <div class="kpi"><div class="label">Model CV ROC-AUC</div><div class="value">0.881</div></div>
+    <div class="kpi"><div class="label">Held-out test AUC</div><div class="value">0.873</div></div>
+  </div>
+
+  <div class="caveat">
+    <h3>Read this before trusting the numbers above</h3>
+    <ul>
+      <li><strong>The phygital features are synthetic.</strong> <code>digital_sessions_30d</code>, <code>branch_visits_90d</code>, and <code>days_since_last_branch_visit</code> — the three features actually driving this model — are generated (see <code>analytics/generate_phygital_layer.py</code>), not pulled from real telemetry, because Repo 1's <code>branch_telemetry</code>/<code>digital_logs</code> tables aren't populated yet. Once they are, this model gets retrained on real signal and these numbers will move.</li>
+      <li><strong>The macro features currently do nothing.</strong> Inflation and diesel price are constant across all 250 loans (one snapshot in time), so they have zero within-sample variance and zero feature importance below — that's not a bug, it's what you'd expect until there's a time-varying panel (see Repo 1's README on the panel-data gap).</li>
+      <li><strong>The target is a proxy, not a true migration label.</strong> "Elevated risk" = already Substandard+ OR Watch within 10 days of that boundary — the honest thing buildable from one cross-sectional snapshot, not "will migrate in 90 days."</li>
+      <li><strong>N=250, 16 positives.</strong> Every metric above should be read as indicative, not production-grade, until the sample grows.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Elevated-risk watchlist</h2>
+    <p class="subtitle">Ranked by model risk score, with the top SHAP-driving features per member</p>
+    <table>
+      <thead><tr><th>Member</th><th>Score</th><th>Category</th><th>Days past due</th><th>Principal</th><th>Top drivers (SHAP)</th></tr></thead>
+      <tbody id="watchlistBody"></tbody>
+    </table>
+  </div>
+
+  <div class="charts-grid">
+    <div class="panel">
+      <h2 style="font-size:15px;">Feature importance (Gini)</h2>
+      <canvas id="importanceChart"></canvas>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:15px;">Real macro context: diesel price &amp; inflation</h2>
+      <canvas id="macroChart"></canvas>
+      <p class="source-note">Source: EPRA monthly pump-price reviews &amp; KNBS CPI reports, Jun 2025–Jul 2026. Jan–Feb 2026 gap not yet sourced — see README.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>RUPSA Regulated NWDT Sacco Ltd</strong><br>
+  +254 717 604 010 &nbsp;·&nbsp; +254 738 775 754 &nbsp;·&nbsp; info@rupsasacco.com &nbsp;·&nbsp; www.rupsasacco.com<br>
+  P.O. Box 1497-00232 &nbsp;·&nbsp; USSD *879# &nbsp;·&nbsp; My RUPSA App
+</footer>
+
+<script>
+const WATCHLIST = [
+  {member:"SACCO-1023",score:85.3,cat:"Substandard",dpd:36,principal:50000,drivers:"digital_sessions_30d (+0.128); days_since_last_branch_visit (+0.110); branch_visits_90d (+0.100)"},
+  {member:"SACCO-1210",score:80.7,cat:"Watch",dpd:25,principal:100000,drivers:"digital_sessions_30d (+0.123); branch_visits_90d (+0.118); days_since_last_branch_visit (+0.061)"},
+  {member:"SACCO-1198",score:80.0,cat:"Watch",dpd:26,principal:250000,drivers:"digital_sessions_30d (+0.142); branch_visits_90d (+0.114); days_since_last_branch_visit (+0.028)"},
+  {member:"SACCO-1008",score:76.8,cat:"Watch",dpd:21,principal:100000,drivers:"branch_visits_90d (+0.114); days_since_last_branch_visit (+0.089); digital_sessions_30d (+0.070)"},
+  {member:"SACCO-1094",score:75.3,cat:"Watch",dpd:20,principal:250000,drivers:"digital_sessions_30d (+0.150); branch_visits_90d (+0.105); days_since_last_branch_visit (-0.018)"},
+  {member:"SACCO-1075",score:73.7,cat:"Watch",dpd:23,principal:250000,drivers:"branch_visits_90d (+0.107); days_since_last_branch_visit (+0.097); digital_sessions_30d (+0.068)"},
+  {member:"SACCO-1212",score:71.6,cat:"Watch",dpd:24,principal:100000,drivers:"days_since_last_branch_visit (+0.121); digital_sessions_30d (+0.073); branch_visits_90d (+0.064)"},
+  {member:"SACCO-1171",score:70.6,cat:"Substandard",dpd:33,principal:50000,drivers:"digital_sessions_30d (+0.121); branch_visits_90d (+0.070); days_since_last_branch_visit (+0.060)"},
+  {member:"SACCO-1068",score:63.6,cat:"Watch",dpd:20,principal:50000,drivers:"days_since_last_branch_visit (-0.139); digital_sessions_30d (+0.126); branch_visits_90d (+0.108)"},
+  {member:"SACCO-1160",score:62.5,cat:"Watch",dpd:23,principal:50000,drivers:"digital_sessions_30d (-0.125); branch_visits_90d (+0.112); days_since_last_branch_visit (+0.086)"},
+  {member:"SACCO-1089",score:62.2,cat:"Watch",dpd:28,principal:100000,drivers:"days_since_last_branch_visit (+0.113); branch_visits_90d (+0.068); avg_queue_wait_min (-0.043)"},
+  {member:"SACCO-1105",score:59.2,cat:"Watch",dpd:25,principal:50000,drivers:"digital_sessions_30d (+0.138); branch_visits_90d (-0.122); days_since_last_branch_visit (+0.080)"},
+  {member:"SACCO-1239",score:53.0,cat:"Substandard",dpd:31,principal:50000,drivers:"days_since_last_branch_visit (+0.128); branch_visits_90d (-0.081); Repayment_Rate (-0.050)"},
+  {member:"SACCO-1076",score:37.5,cat:"Watch",dpd:24,principal:250000,drivers:"branch_visits_90d (-0.161); digital_sessions_30d (+0.133); avg_queue_wait_min (-0.076)"},
+  {member:"SACCO-1061",score:32.0,cat:"Watch",dpd:24,principal:50000,drivers:"branch_visits_90d (-0.144); Repayment_Rate (-0.119); digital_sessions_30d (+0.116)"},
+  {member:"SACCO-1066",score:20.0,cat:"Watch",dpd:24,principal:50000,drivers:"branch_visits_90d (-0.311); avg_queue_wait_min (-0.086); digital_sessions_30d (+0.073)"},
+];
+
+document.getElementById('watchlistBody').innerHTML = WATCHLIST.map(w => `
+  <tr>
+    <td><strong>${w.member}</strong></td>
+    <td>${w.score}</td>
+    <td><span class="badge-risk ${w.cat}">${w.cat}</span></td>
+    <td>${w.dpd}</td>
+    <td>KES ${w.principal.toLocaleString()}</td>
+    <td class="drivers">${w.drivers}</td>
+  </tr>
+`).join('');
+
+new Chart(document.getElementById('importanceChart'), {
+  type: 'bar',
+  data: {
+    labels: ['digital_sessions_30d','days_since_last_branch_visit','branch_visits_90d','Repayment_Rate','avg_queue_wait_min','Principal_Loan_KES','macro_inflation_yoy_pct','macro_diesel_price_kes'],
+    datasets: [{ label:'Gini importance', data:[0.287,0.261,0.231,0.101,0.085,0.035,0.000,0.000], backgroundColor:'#1F5C2E' }]
+  },
+  options: { indexAxis:'y', plugins:{legend:{display:false}}, responsive:true, maintainAspectRatio:true }
+});
+
+new Chart(document.getElementById('macroChart'), {
+  type: 'line',
+  data: {
+    labels: ['Mar 26','Apr 26','May 26','Jun 26','Jul 26'],
+    datasets: [
+      { label:'Diesel (KES/L)', data:[196.63,242.92,232.86,222.86,222.86], borderColor:'#C97A1A', backgroundColor:'#C97A1A', yAxisID:'y', tension:.2 },
+      { label:'Inflation YoY (%)', data:[4.4,5.6,6.7,6.4,6.5], borderColor:'#1F5C2E', backgroundColor:'#1F5C2E', yAxisID:'y1', tension:.2 },
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:true,
+    scales: {
+      y: { position:'left', title:{display:true,text:'KES/L'} },
+      y1: { position:'right', grid:{drawOnChartArea:false}, title:{display:true,text:'Inflation %'} }
+    }
+  }
+});
+</script>
+</body>
+</html>

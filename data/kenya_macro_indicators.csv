@@ -1,0 +1,13 @@
+month,inflation_yoy_pct,diesel_price_kes_per_litre,petrol_price_kes_per_litre,kerosene_price_kes_per_litre,source_note
+2025-06,3.8,,,,KNBS CPI report
+2025-07,4.1,,,,KNBS CPI report
+2025-08,4.5,,,,KNBS CPI report
+2025-09,4.6,,,,KNBS CPI report
+2025-10,4.6,,,,KNBS CPI report
+2025-11,4.5,,,,KNBS CPI report
+2025-12,4.5,,,,KNBS CPI report
+2026-03,4.4,196.63,197.60,152.78,"KNBS CPI report; EPRA pre-shock baseline (approx, back-solved from April spike delta)"
+2026-04,5.6,242.92,214.25,152.78,"KNBS CPI report; EPRA Middle East war spike: diesel +46.29, petrol +16.65"
+2026-05,6.7,232.86,214.25,191.38,"KNBS CPI report; EPRA 19 May-14 Jun cycle: diesel -10.06, kerosene +38.60"
+2026-06,6.4,222.86,214.03,191.38,"KNBS CPI report; EPRA 15 Jun-14 Jul cycle: diesel -10.00, petrol -0.22"
+2026-07,6.5,222.86,214.03,191.38,KNBS CPI report; EPRA 15 Jul-14 Aug cycle: prices held unchanged
